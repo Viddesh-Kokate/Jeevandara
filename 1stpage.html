@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeevandhara - Blood Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --logo-height: 160px;
+            --primary-gradient: linear-gradient(100deg, #2c9786 0%, #205c75 100%);
+            --primary-teal: #2c9786;
+            --accent-orange: #f59e0b;
+            --card-active-green: #2d7a68;
+            --blood-red: #e63946;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --bg-light: #fdfdfd;
+            --gold-highlight: #ffd700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text-dark); background-color: var(--white); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            background: var(--primary-gradient);
+            min-height: 85vh;
+            position: relative;
+            color: var(--white);
+            padding-bottom: 80px;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: -10px 50px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-left: -50px;
+            margin-top: -5px; 
+        }
+        
+        .logo img {
+            height: var(--logo-height);
+            width: auto; 
+            object-fit: contain;
+        }
+
+        /* Navigation Links */
+        .nav-links { display: flex; gap: 25px; align-items: center; margin-top: -50px; }
+        .nav-item { position: relative; padding: 10px 0; }
+
+        .nav-item > a {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item > a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold-highlight);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-item:hover > a { 
+            color: var(--gold-highlight); 
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+        .nav-item:hover > a::after { width: 100%; }
+
+        /* --- DROPDOWN STYLES --- */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px); 
+            background: rgba(255, 255, 255, 0.95);
+            min-width: 240px;
+            padding: 15px 0;
+            border-radius: 12px;
+            box-shadow: 5px 10px 30px rgba(0,0,0,0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+        .dropdown li a {
+            display: block;
+            padding: 10px 20px 10px 30px; 
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        .dropdown li a::before {
+            content: '\f043'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 10px; 
+            top: 50%;
+            transform: translateY(-50%) scale(0);
+            color: var(--blood-red);
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            height: 16px;
+            line-height: 16px;
+        }
+
+        .dropdown li a:hover {
+            color: var(--blood-red);
+            transform: translateX(5px);
+            background: transparent;
+        }
+        .dropdown li a:hover::before { transform: translateY(-50%) scale(1); }
+        .dropdown li a.sos-link { color: #e63946; font-weight: 700; }
+
+        /* Auth Buttons */
+        .auth-buttons { display: flex; gap: 15px; align-items: center; margin-top: -50px; margin-right: 30px; }
+        .btn-text { color: var(--white); font-weight: 600; font-size: 14px; }
+        .btn-pill {
+            background: var(--white);
+            color: var(--primary-teal);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .btn-lang {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            transition: 0.3s;
+        }
+        .btn-lang:hover { background: white; color: var(--primary-teal); }
+
+        /* Hero Content */
+        .hero-content {
+            text-align: center;
+            margin-top: 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .stethoscope-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: block;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Search Widget */
+        .search-widget {
+            background: var(--white);
+            max-width: 800px;
+            margin: 50px auto 0;
+            border-radius: 50px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .input-group {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            border-right: 1px solid #eee;
+        }
+        .input-group:last-of-type { border-right: none; }
+        .input-group i { color: #ccc; margin-right: 12px; }
+        .input-group input, .input-group select {
+            border: none;
+            width: 100%;
+            outline: none;
+            font-size: 14px;
+            color: var(--text-dark);
+            background: transparent;
+        }
+        
+        .btn-find {
+            background: var(--accent-orange);
+            color: var(--white);
+            padding: 12px 35px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        /* --- GLOBAL SECTION STYLES --- */
+        .section-header { font-size: 28px; font-weight: 600; margin-bottom: 50px; color: var(--text-dark); }
+        .sub-tag { color: var(--primary-teal); font-weight: 600; font-size: 14px; margin-bottom: 10px; display: block; text-transform: uppercase; letter-spacing: 1px;}
+        .main-heading { font-size: 36px; font-weight: 700; margin-bottom: 20px; line-height: 1.3; color: var(--text-dark); }
+        .paragraph { color: var(--text-light); line-height: 1.7; margin-bottom: 30px; font-size: 15px; }
+        .btn-primary { background: var(--accent-orange); color: var(--white); padding: 12px 30px; border-radius: 30px; font-weight: 600; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2); }
+        .btn-secondary { background: transparent; color: var(--text-dark); padding: 12px 25px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .play-icon { width: 40px; height: 40px; background: var(--primary-teal); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+        /* --- SERVICES SECTION STYLES --- */
+        .services-section { padding: 80px 50px; background: var(--white); text-align: center; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+        
+        .service-card { 
+            background: var(--white); 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05); 
+            transition: 0.3s ease; 
+            cursor: pointer; 
+            text-align: left;
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .service-img-box { width: 100%; height: 160px; overflow: hidden; }
+        .service-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .service-content-box { padding: 30px; flex: 1; display: flex; flex-direction: column; }
+        .svc-icon { width: 60px; height: 60px; background: rgba(44, 151, 134, 0.1); color: var(--primary-teal); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; transition: 0.3s; }
+        .service-title { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+        .service-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; transition: 0.3s; }
+        
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); background: var(--card-active-green); color: var(--white); }
+        .service-card:hover .service-img-box img { transform: scale(1.1); }
+        .service-card:hover .svc-icon { background: rgba(255,255,255,0.2); color: var(--white); }
+        .service-card:hover .service-desc { color: rgba(255,255,255,0.8); }
+
+        /* --- DONATE SECTION --- */
+        .donate-section { padding: 80px 50px; background: var(--white); display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .donate-content { flex: 1; max-width: 600px; }
+        .donate-image-wrapper { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; }
+        .silhouette-bg-circle { background-color: #fce7cf; border-radius: 50%; width: 350px; height: 350px; display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 20px; border: 5px solid rgba(255,255,255,0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .donate-img { width: 100%; height: auto; object-fit: cover; mix-blend-mode: multiply; }
+
+        /* =========================================
+           --- INTERACTIVE COMPATIBILITY WEB ---
+           (Themed: Blood Red & Medical Teal)
+           ========================================= */
+        .compatibility-section {
+            background-color: #f8fafc; /* Very light grey/white */
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark); 
+            position: relative;
+            overflow: hidden;
+            min-height: 800px;
+            font-family: 'Poppins', sans-serif;
+            border-top: 1px solid #eee;
+        }
+
+        .web-header { text-align: center; margin-bottom: 60px; z-index: 2; position: relative; }
+        
+        .web-header h2 { 
+            font-size: 36px; 
+            font-weight: 700; 
+            color: var(--text-dark);
+            margin-bottom: 10px; 
+        }
+        .web-header p { color: var(--text-light); font-size: 15px; max-width: 500px; margin: 0 auto; }
+        
+        .web-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            z-index: 2;
+        }
+
+        .web-svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1000px;
+            height: 1000px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-line {
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            opacity: 0.8;
+        }
+
+        /* THEME: Teal for Life (Giving), Red for Blood (Receiving) */
+        .line-giving {
+            stroke: var(--primary-teal); 
+            stroke-dasharray: 10;
+            animation: flowOut 0.5s linear infinite;
+        }
+
+        .line-receiving {
+            stroke: var(--blood-red); 
+            stroke-dasharray: 10;
+            animation: flowIn 0.5s linear infinite;
+        }
+
+        @keyframes flowOut { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+        @keyframes flowIn { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 20; } }
+
+        /* NODES (Blood Cells) */
+        .blood-node {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: white; 
+            border: 3px solid var(--blood-red); /* Red Border for Blood Theme */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--blood-red); 
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.2); 
+            z-index: 3;
+        }
+
+        .blood-node:hover {
+            transform: scale(1.15);
+            background: var(--blood-red); 
+            color: white;
+            box-shadow: 0 15px 30px rgba(230, 57, 70, 0.4);
+            border-color: var(--blood-red);
+        }
+
+        /* Center Info */
+        .center-info {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 250px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .center-highlight {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+        .center-text { font-size: 14px; color: var(--text-light); }
+
+        .legend {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .legend span { display: flex; align-items: center; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-give { background-color: var(--primary-teal); }
+        .dot-receive { background-color: var(--blood-red); }
+
+        /* --- FINAL CTA SECTION (New) --- */
+        .final-cta-section {
+            padding: 80px 50px;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+        }
+        .cta-container {
+            width: 100%;
+            max-width: 1100px;
+            background: #fdfdfd;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-content {
+            flex: 1;
+            padding-right: 40px;
+            z-index: 2;
+        }
+        
+        .cta-content h2 {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+        .cta-content h2 span { color: var(--primary-teal); }
+        
+        .cta-content p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .cta-image-box {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-image-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1));
+        }
+
+        /* Decorative BG Circle for CTA */
+        .cta-container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(44, 151, 134, 0.1), rgba(32, 92, 117, 0.1));
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        @media (max-width: 1000px) {
+            .navbar { flex-direction: column; gap: 20px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .hero-section { min-height: auto; padding-bottom: 50px; }
+            .search-widget { flex-direction: column; border-radius: 20px; }
+            .input-group { width: 100%; border-right: none; border-bottom: 1px solid #eee; }
+            .btn-find { width: 100%; margin: 10px 0 0 0; }
+            .donate-section { flex-direction: column; text-align: center; }
+            
+            /* Web Responsive */
+            .web-container { width: 300px; height: 300px; }
+            .web-svg { width: 600px; height: 600px; }
+            .blood-node { width: 50px; height: 50px; font-size: 14px; }
+
+            /* CTA Responsive */
+            .cta-container { flex-direction: column-reverse; padding: 30px; text-align: center; }
+            .cta-content { padding-right: 0; margin-top: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="jeevandhara_logo.png" alt="Jeevandhara Logo">
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="#"><span data-key="home">Home</span></a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="#"><span data-key="about_main">About Jeevandhara</span> <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="#" data-key="about_sub">About Jeevandhara</a></li>
+                        <li><a href="#" data-key="history">Donation History Tracking</a></li>
+                        <li><a href="#" data-key="rewards">Badges and Rewards</a></li>
+                        <li><a href="#" data-key="jeev_faq">Jeevandhara FAQ</a></li>
+                        <li><a href="#" data-key="contact">Contact Us</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="#"><span data-key="looking_main">Looking for Blood</span> <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="#" data-key="donor_login">Donor Login</a></li>
+                        <li><a href="blood_availability.html" data-key="availability_sub">Blood Availability</a></li>
+                        <li><a href="#" data-key="directory_sub">Blood Center Directory</a></li>
+                        <li><a href="#" class="sos-link"><i class="fas fa-exclamation-circle"></i> <span data-key="sos">SOS Emergency</span></a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#"><span data-key="donate_main">Want to Donate</span> <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="#" data-key="appointment_sub">Blood Bank Appointment</a></li>
+                        <li><a href="#" data-key="ai_match">AI Blood Matching</a></li>
+                        <li><a href="health_advice.html" data-key="health_advice">Health Advice (Diet)</a></li>
+                        <li><a href="#" data-key="register_camp">Register VBD Camp</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#"><span data-key="center_login">Blood Center Login</span> <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="#" data-key="jeev_login">Jeevandhara Login</a></li>
+                        <li><a href="#" data-key="add_center">Add your Blood Center</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="auth-buttons">
+                <button class="btn-pill btn-lang" onclick="toggleLanguage()">EN | मरा</button>
+                <a href="#" class="btn-text" data-key="signin">Sign in</a>
+                <button class="btn-pill" data-key="register">Register</button>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <i class="fas fa-stethoscope stethoscope-icon"></i>
+            <h1 class="hero-title">
+                <span data-key="hero_t1">Need To Quickly Consult With</span><br>
+                <span data-key="hero_t2">Doctor?</span>
+            </h1>
+
+            <div class="search-widget">
+                <div class="input-group">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search Specialist or Hospital" data-key-placeholder="search_ph">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select>
+                        <option data-key="loc_ph">Near you or Enter City</option>
+                        <option>New York</option>
+                        <option>London</option>
+                        <option>Dhaka</option>
+                    </select>
+                </div>
+                <button class="btn-find" data-key="find_btn">Find</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="services-section">
+        <h3 class="section-header" data-key="services_title">Our Services</h3>
+        <div class="services-grid">
+            <a href="blood_availability.html" class="service-card">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1536856136534-bb679c52a9aa?auto=format&fit=crop&w=600&q=80" alt="Blood Availability">
+                </div>
+                <div class="service-content-box">
+                    <div class="svc-icon"><i class="fas fa-tint"></i></div>
+                    <div class="service-title" data-key="card1_title">Blood Availability</div>
+                    <p class="service-desc" data-key="card1_desc">Check real-time stock levels of blood groups across nearby banks immediately.</p>
+                </div>
+            </a>
+
+            <div class="service-card">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" alt="Blood Center">
+                </div>
+                <div class="service-content-box">
+                    <div class="svc-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <div class="service-title" data-key="card2_title">Blood Center Directory</div>
+                    <p class="service-desc" data-key="card2_desc">Find contact details and directions to all certified blood centers in your city.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=600&q=80" alt="AI Matching">
+                </div>
+                <div class="service-content-box">
+                    <div class="svc-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="service-title" data-key="card3_title">Emergency Blood Match AI</div>
+                    <p class="service-desc" data-key="card3_desc">Our AI algorithm instantly matches patients with the nearest compatible donors.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Appointments">
+                </div>
+                <div class="service-content-box">
+                    <div class="svc-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="service-title" data-key="card4_title">Blood Bank Appointments</div>
+                    <p class="service-desc" data-key="card4_desc">Schedule your donation or pickup slot in advance to avoid waiting lines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="donate-section">
+        <div class="donate-content">
+            <span class="sub-tag" data-key="eligibility_tag">Eligibility</span>
+            <h2 class="main-heading" data-key="who_donate">Who Can Donate Blood?</h2>
+            <p class="paragraph" data-key="donate_p1">Donating blood is a simple, safe and life-saving act. But not everyone may be eligible to donate. To ensure the safety of both donors and recipients, certain health criteria must be met.</p>
+            <p class="paragraph" data-key="donate_p2">Complete our quick questionnaire below to assess your health eligibility based on general medical norms before visiting a camp.</p>
+            <div class="action-area">
+                <button class="btn-primary" data-key="check_elig">Check Eligibility</button>
+                <button class="btn-secondary"><i class="fas fa-map-marker-alt" style="color: var(--primary-teal);"></i> <span data-key="find_camps">Find Nearby Camps</span></button>
+            </div>
+        </div>
+        <div class="donate-image-wrapper">
+            <div class="silhouette-bg-circle"><img src="download (1).jpg" alt="Hands holding heart" class="donate-img"></div>
+        </div>
+    </section>
+
+    <section class="compatibility-section">
+        <div class="web-header">
+            <span class="sub-tag">Visual Guide</span>
+            <h2>Interactive Compatibility Web</h2>
+            <p>Hover over a blood type to visualize donation compatibility.</p>
+        </div>
+
+        <div class="web-container" id="webContainer">
+            <div class="center-info">
+                <span class="center-highlight" id="centerType">Hover Me</span>
+                <span class="center-text" id="centerDesc">Hover a blood type to see details</span>
+                <div class="legend">
+                    <span><i class="dot dot-give"></i> Gives To (Teal)</span>
+                    <span><i class="dot dot-receive"></i> Receives (Red)</span>
+                </div>
+            </div>
+
+            <svg class="web-svg" id="linesSvg" viewBox="0 0 1000 1000">
+                </svg>
+            
+        </div>
+    </section>
+
+    <section class="final-cta-section">
+        <div class="cta-container">
+            <div class="cta-content">
+                <h2 data-key="cta_heading">Every Drop <span>Counts</span></h2>
+                <p data-key="cta_desc">Your small contribution can save a life. Join the Jeevandhara network today and become a hero in your community. Safe, simple, and impactful.</p>
+                <button class="btn-primary" data-key="register">Register as Donor</button>
+            </div>
+            <div class="cta-image-box">
+                <img src="0e419862ed7d603f67d4006dc8e814a0.jpg" alt="Blood Donation Illustration">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const translations = {
+            en: {
+                home: "Home",
+                about_main: "About Jeevandhara",
+                about_sub: "About Jeevandhara",
+                history: "Donation History Tracking",
+                rewards: "Badges and Rewards",
+                jeev_faq: "Jeevandhara FAQ",
+                contact: "Contact Us",
+                looking_main: "Looking for Blood",
+                donor_login: "Donor Login",
+                availability_sub: "Blood Availability",
+                directory_sub: "Blood Center Directory",
+                sos: "SOS Emergency",
+                donate_main: "Want to Donate",
+                appointment_sub: "Blood Bank Appointment",
+                ai_match: "AI Blood Matching",
+                health_advice: "Health Advice (Diet)",
+                register_camp: "Register VBD Camp",
+                center_login: "Blood Center Login",
+                jeev_login: "Jeevandhara Login",
+                add_center: "Add your Blood Center",
+                signin: "Sign in",
+                register: "Register",
+                hero_t1: "Need To Quickly Consult With",
+                hero_t2: "Doctor?",
+                search_ph: "Search Specialist or Hospital",
+                loc_ph: "Near you or Enter City",
+                find_btn: "Find",
+                services_title: "Our Services",
+                card1_title: "Blood Availability",
+                card1_desc: "Check real-time stock levels of blood groups across nearby banks immediately.",
+                card2_title: "Blood Center Directory",
+                card2_desc: "Find contact details and directions to all certified blood centers in your city.",
+                card3_title: "Emergency Blood Match AI",
+                card3_desc: "Our AI algorithm instantly matches patients with the nearest compatible donors.",
+                card4_title: "Blood Bank Appointments",
+                card4_desc: "Schedule your donation or pickup slot in advance to avoid waiting lines.",
+                eligibility_tag: "Eligibility",
+                who_donate: "Who Can Donate Blood?",
+                donate_p1: "Donating blood is a simple, safe and life-saving act. But not everyone may be eligible to donate.",
+                donate_p2: "Complete our quick questionnaire below to assess your health eligibility based on general medical norms.",
+                check_elig: "Check Eligibility",
+                find_camps: "Find Nearby Camps",
+                cta_heading: "Every Drop <span>Counts</span>",
+                cta_desc: "Your small contribution can save a life. Join the Jeevandhara network today and become a hero in your community. Safe, simple, and impactful."
+            },
+            mr: {
+                home: "मुख्य पृष्ठ",
+                about_main: "जीवनधारा बद्दल",
+                about_sub: "जीवनधारा बद्दल माहिती",
+                history: "रक्तदान इतिहास ट्रॅकिंग",
+                rewards: "बॅजेस आणि पुरस्कार",
+                jeev_faq: "जीवनधारा प्रश्नोत्तरे",
+                contact: "संपर्क साधा",
+                looking_main: "रक्त हवे आहे",
+                donor_login: "रक्तदाता लॉगिन",
+                availability_sub: "रक्ताची उपलब्धता",
+                directory_sub: "ब्लड बँक निर्देशिका",
+                sos: "आपत्कालीन स्थिती",
+                donate_main: "रक्तदान करायचे आहे",
+                appointment_sub: "ब्लड बँक अपॉइंटमेंट",
+                ai_match: "एआय ब्लड मॅचिंग",
+                health_advice: "आरोग्य सल्ला (आहार)",
+                register_camp: "रक्तदान शिबिर नोंदणी",
+                center_login: "ब्लड बँक लॉगिन",
+                jeev_login: "जीवनधारा लॉगिन",
+                add_center: "तुमची ब्लड बँक जोडा",
+                signin: "साइन इन",
+                register: "नोंदणी करा",
+                hero_t1: "त्वरीत डॉक्टरांचा सल्ला",
+                hero_t2: "घ्यायचा आहे?",
+                search_ph: "तज्ञ किंवा रुग्णालय शोधा",
+                loc_ph: "तुमच्या जवळ किंवा शहर निवडा",
+                find_btn: "शोधा",
+                services_title: "आमच्या सेवा",
+                card1_title: "रक्ताची उपलब्धता",
+                card1_desc: "जवळच्या बँकांमध्ये रक्त गटांचा रिअल-टाइम स्टॉक तपासा.",
+                card2_title: "ब्लड बँक निर्देशिका",
+                card2_desc: "तुमच्या शहरातील सर्व प्रमाणित ब्लड बँकांचे संपर्क तपशील आणि दिशा शोधा.",
+                card3_title: "आपत्कालीन रक्त जुळवणी (AI)",
+                card3_desc: "आमचे एआय अल्गोरिदम रुग्णांना जवळच्या सुसंगत रक्तदात्यांशी त्वरित जुळवते.",
+                card4_title: "ब्लड बँक अपॉइंटमेंट",
+                card4_desc: "वेळ वाचवण्यासाठी तुमची रक्तदान किंवा पिकअप वेळ आगाऊ बुक करा.",
+                eligibility_tag: "पात्रता",
+                who_donate: "रक्तदान कोण करू शकते?",
+                donate_p1: "रक्तदान ही एक साधी, सुरक्षित आणि जीवनरक्षक कृती आहे. पण प्रत्येकजण रक्तदान करण्यास पात्र असेलच असे नाही.",
+                donate_p2: "शिबिराला भेट देण्यापूर्वी सामान्य वैद्यकीय मानकांवर आधारित तुमची आरोग्य पात्रता तपासण्यासाठी खालील प्रश्नावली भरा.",
+                check_elig: "पात्रता तपासा",
+                find_camps: "जवळची शिबिरे शोधा",
+                cta_heading: "प्रत्येक थेंब <span>महत्वाचा आहे</span>",
+                cta_desc: "तुमचे छोटे योगदान कोणाचे तरी प्राण वाचवू शकते. आजच जीवनधारा नेटवर्कमध्ये सामील व्हा आणि तुमच्या समाजात नायक बना."
+            }
+        };
+
+        function toggleLanguage() {
+            const currentLang = document.documentElement.lang || 'en';
+            const newLang = currentLang === 'en' ? 'mr' : 'en';
+            document.documentElement.lang = newLang;
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[newLang][key]) {
+                    element.innerHTML = translations[newLang][key];
+                }
+            });
+            const placeholders = document.querySelectorAll('[data-key-placeholder]');
+            placeholders.forEach(element => {
+                const key = element.getAttribute('data-key-placeholder');
+                if (translations[newLang][key]) {
+                    element.setAttribute('placeholder', translations[newLang][key]);
+                }
+            });
+        }
+
+        /* =======================================================
+           --- SCRIPT FOR COMPATIBILITY WEB ---
+           ======================================================= */
+        
+        const bloodTypes = ['O-', 'O+', 'B-', 'B+', 'A-', 'A+', 'AB-', 'AB+'];
+        
+        // Rules: Who can GIVE to whom
+        const donationRules = {
+            'O-':  ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'], // Universal Donor
+            'O+':  ['O+', 'A+', 'B+', 'AB+'],
+            'A-':  ['A-', 'A+', 'AB-', 'AB+'],
+            'A+':  ['A+', 'AB+'],
+            'B-':  ['B-', 'B+', 'AB-', 'AB+'],
+            'B+':  ['B+', 'AB+'],
+            'AB-': ['AB-', 'AB+'],
+            'AB+': ['AB+'] // Universal Receiver
+        };
+
+        // We also need reverse rules (Who can RECEIVE from whom)
+        const receivingRules = {};
+        bloodTypes.forEach(type => receivingRules[type] = []);
+        
+        Object.keys(donationRules).forEach(donor => {
+            donationRules[donor].forEach(recipient => {
+                if(!receivingRules[recipient]) receivingRules[recipient] = [];
+                receivingRules[recipient].push(donor);
+            });
+        });
+
+        const container = document.getElementById('webContainer');
+        const svg = document.getElementById('linesSvg');
+        const centerType = document.getElementById('centerType');
+        const centerDesc = document.getElementById('centerDesc');
+        
+        const radius = 200; // Radius of the circle of nodes
+        const centerX = 500; // SVG viewBox center X
+        const centerY = 500; // SVG viewBox center Y
+        
+        // Position variables
+        const positions = {};
+
+        // 1. Create Nodes
+        bloodTypes.forEach((type, index) => {
+            const angle = (index / bloodTypes.length) * 2 * Math.PI - (Math.PI / 2); // Start at top
+            const x = centerX + radius * Math.cos(angle);
+            const y = centerY + radius * Math.sin(angle);
+            
+            positions[type] = { x, y };
+
+            const node = document.createElement('div');
+            node.className = 'blood-node';
+            node.innerText = type;
+            // Adjust position to center the div
+            node.style.left = `calc(${50}% + ${radius * Math.cos(angle)}px - 35px)`;
+            node.style.top = `calc(${50}% + ${radius * Math.sin(angle)}px - 35px)`;
+            
+            node.addEventListener('mouseenter', () => highlightConnections(type));
+            node.addEventListener('mouseleave', resetConnections);
+            
+            container.appendChild(node);
+        });
+
+        function highlightConnections(type) {
+            svg.innerHTML = ''; // Clear lines
+            centerType.innerText = type;
+            centerDesc.innerText = "Showing compatibility";
+
+            // Draw Giving Lines (Teal)
+            const recipients = donationRules[type];
+            recipients.forEach(target => {
+                if (target !== type) { // Don't draw line to self
+                    drawLine(positions[type], positions[target], 'line-giving');
+                }
+            });
+
+            // Draw Receiving Lines (Red)
+            const donors = receivingRules[type];
+            donors.forEach(source => {
+                if (source !== type) {
+                    drawLine(positions[source], positions[type], 'line-receiving');
+                }
+            });
+        }
+
+        function drawLine(start, end, className) {
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            // Create a curved path (quadratic bezier)
+            const midX = (start.x + end.x) / 2;
+            const midY = (start.y + end.y) / 2;
+            // Pull the curve towards the center slightly
+            const curveX = (midX + centerX) / 2;
+            const curveY = (midY + centerY) / 2;
+
+            const d = `M ${start.x} ${start.y} Q ${curveX} ${curveY} ${end.x} ${end.y}`;
+            
+            line.setAttribute('d', d);
+            line.setAttribute('class', `connection-line ${className}`);
+            svg.appendChild(line);
+        }
+
+        function resetConnections() {
+            svg.innerHTML = '';
+            centerType.innerText = "Hover Me";
+            centerDesc.innerText = "Hover a blood type to see details";
+        }
+    </script>
+</body>
+</html>
